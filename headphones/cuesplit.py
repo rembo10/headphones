@@ -18,7 +18,6 @@
 import sys
 import subprocess
 import copy
-import glob
 
 import os
 import re
@@ -219,7 +218,7 @@ class Directory:
                     # TODO: not part of other value such as year
                     return n
 
-        list_dir = glob.glob1(self.path, '*')
+        list_dir = [f for f in os.listdir(self.path) if not f.startswith('.')]
 
         # TODO: for some reason removes only one file
         rem_list = []
